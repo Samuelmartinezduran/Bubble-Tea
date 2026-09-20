@@ -38,7 +38,7 @@ export default function HowItWorks() {
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface-container-highest text-xl font-bold">
                 {step.number}
               </div>
-              <h5 className="text-xl font-bold">{step.title}</h5>
+              <h3 className="text-xl font-bold">{step.title}</h3>
               <p className="text-sm text-on-surface-variant">{step.description}</p>
             </div>
           ))}

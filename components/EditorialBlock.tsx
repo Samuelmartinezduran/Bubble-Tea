@@ -17,7 +17,7 @@ export default function EditorialBlock() {
         </div>
 
         <div className="relative z-10 lg:w-1/2">
-          <h6 className="section-kicker">Editorial Culture</h6>
+          <h4 className="section-kicker">Editorial Culture</h4>
           <h2 className="section-title section-title-lg mb-8">
             Mas que Tapioca: Una Revolucion Urbana
           </h2>
