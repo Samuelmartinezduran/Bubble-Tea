@@ -1,0 +1,28 @@
+# Bubble Tea España
+
+> Guía editorial en español, hecha por personas, dedicada exclusivamente a los mejores locales de bubble tea de España. Ranking mixto editorial: 35% calidad editorial, 15% precio, 15% variedad, 10% experiencia, 15% rating de Google normalizado y 10% popularidad social.
+
+Contenido en español. Solo se publican locales verificados, con datos mínimos completos y revisados en los últimos 120 días. Los filtros por query param no se indexan; solo lo hacen las páginas de ciudad, los rankings y las fichas de local.
+
+## Ciudades disponibles
+
+- [Madrid](https://bubbleteaespana.com/madrid): Locales de bubble tea en Madrid.
+- [Barcelona](https://bubbleteaespana.com/barcelona): Locales de bubble tea en Barcelona.
+- [Vigo](https://bubbleteaespana.com/vigo): Locales de bubble tea en Vigo.
+
+## Rankings
+
+- [Mejores bubble tea de Madrid](https://bubbleteaespana.com/madrid/mejores-bubble-tea): Ranking editorial de Madrid.
+- [Mejores bubble tea de Barcelona](https://bubbleteaespana.com/barcelona/mejores-bubble-tea): Ranking editorial de Barcelona.
+- [Mejores bubble tea de Vigo](https://bubbleteaespana.com/vigo/mejores-bubble-tea): Ranking editorial de Vigo.
+
+## Editorial
+
+- [Guía editorial](https://bubbleteaespana.com/bubble-tea-en-espana): Contexto y criterios de selección.
+- [Ciudades](https://bubbleteaespana.com/ciudades): Índice de todas las ciudades cubiertas.
+
+## Legal y contacto
+
+- [Contacto](https://bubbleteaespana.com/contacto): Propuestas de locales y colaboraciones.
+- [Privacidad](https://bubbleteaespana.com/privacidad)
+- [Cookies](https://bubbleteaespana.com/cookies)
