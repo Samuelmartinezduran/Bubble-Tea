@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { SITE_URL } from "@/lib/constants";
 import Navbar from "@/components/Navbar";
@@ -39,11 +40,6 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
-        <script
-          defer
-          data-domain="bubbleteaespana.com"
-          src="https://plausible.io/js/script.js"
-        ></script>
         {process.env.NEXT_PUBLIC_GSC_VERIFICATION && (
           <meta
             name="google-site-verification"
@@ -52,6 +48,12 @@ export default function RootLayout({
         )}
       </head>
       <body className="bg-surface text-on-surface antialiased">
+        <Script
+          defer
+          data-domain="bubbleteaespana.com"
+          src="https://plausible.io/js/script.js"
+          strategy="afterInteractive"
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-on-primary focus:shadow-lg"
