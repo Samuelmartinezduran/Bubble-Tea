@@ -1,0 +1,10 @@
+---
+// El líquido a sangre. En vertical se usa la misma foto girada.
+interface Props { te: string; id?: string; pronto?: boolean }
+const { te, id, pronto = false } = Astro.props;
+---
+
+<picture class="fondo" id={id}>
+  <source media="(orientation: portrait)" srcset={`/f/${te}-v.webp`} />
+  <img src={`/f/${te}.webp`} alt="" loading={pronto ? "eager" : "lazy"} fetchpriority={pronto ? "high" : "auto"} decoding="async" />
+</picture>

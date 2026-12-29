@@ -1,0 +1,9 @@
+---
+import { CIUDADES } from "../lib/locales.ts";
+---
+
+<ul class="ciudades">
+  {CIUDADES.map((c) => (
+    <li><a href={`/locales/${c.id}/`}>{c.nombre}<span><span class="oculto">, </span>{c.abiertos}<span class="oculto">{c.abiertos === 1 ? " local" : " locales"}</span></span></a></li>
+  ))}
+</ul>

@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Icono from "../../components/Icono.astro";
+import Ciudades from "../../components/Ciudades.astro";
 import MiniPedido from "../../components/MiniPedido.astro";
 import { CIUDADES, REVISADO, fechaLarga } from "../../lib/locales.ts";
 ---
@@ -13,19 +13,7 @@ import { CIUDADES, REVISADO, fechaLarga } from "../../lib/locales.ts";
   <MiniPedido />
   <section class="donde">
     <h1>¿En qué ciudad?</h1>
-    <ul class="ciudades">
-      {
-        CIUDADES.map((c) => (
-          <li>
-            <a href={`/locales/${c.id}/`}>
-              <span class="ciudad">{c.nombre}</span>
-              <span class="cuantos">{c.abiertos} {c.abiertos === 1 ? "local" : "locales"}</span>
-              <Icono n="ir" />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <Ciudades />
     <p class="aparte">Revisado el {fechaLarga(REVISADO)}. Sin notas ni puestos: no los hemos probado todos.</p>
   </section>
 </Base>

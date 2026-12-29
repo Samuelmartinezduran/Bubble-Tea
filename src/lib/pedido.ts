@@ -10,43 +10,44 @@ export interface Opcion {
   frase: Frase;
 }
 
-export const TES: (Opcion & { liquido: string; fondo: string })[] = [
-  { id: "leche", nombre: "Con leche", liquido: "#eda564", fondo: "#ffda46",
+/** `titulo` son las dos líneas gigantes de la portada. */
+export const TES: (Opcion & { titulo: [string, string] })[] = [
+  { id: "leche", nombre: "Con leche", titulo: ["Té negro", "con leche"],
     frase: { es: "té negro con leche", gl: "té negro con leite", ca: "te negre amb llet", en: "black milk tea" } },
-  { id: "taro", nombre: "Taro", liquido: "#b89be8", fondo: "#dccbff",
+  { id: "taro", nombre: "Taro", titulo: ["Taro", "con leche"],
     frase: { es: "té con leche de taro", gl: "té con leite de taro", ca: "te amb llet de taro", en: "taro milk tea" } },
-  { id: "matcha", nombre: "Matcha", liquido: "#93c05a", fondo: "#d3f07c",
+  { id: "matcha", nombre: "Matcha", titulo: ["Matcha", "con leche"],
     frase: { es: "matcha con leche", gl: "matcha con leite", ca: "matcha amb llet", en: "matcha latte" } },
-  { id: "mango", nombre: "Mango", liquido: "#ffb21f", fondo: "#ffbe7a",
+  { id: "mango", nombre: "Mango", titulo: ["Té verde", "con mango"],
     frase: { es: "té verde con mango", gl: "té verde con mango", ca: "te verd amb mango", en: "mango green tea" } },
-  { id: "fresa", nombre: "Fresa", liquido: "#ff7f97", fondo: "#ffc4d0",
+  { id: "fresa", nombre: "Fresa", titulo: ["Té verde", "con fresa"],
     frase: { es: "té verde con fresa", gl: "té verde con amorodo", ca: "te verd amb maduixa", en: "strawberry green tea" } },
-  { id: "limon", nombre: "Limón", liquido: "#d98a3d", fondo: "#a9e6f5",
+  { id: "limon", nombre: "Limón", titulo: ["Té negro", "con limón"],
     frase: { es: "té negro con limón", gl: "té negro con limón", ca: "te negre amb llimona", en: "lemon black tea" } },
 ];
 
 export const PERLAS: Opcion[] = [
   { id: "tapioca", nombre: "Tapioca",
     frase: { es: "con perlas de tapioca", gl: "con perlas de tapioca", ca: "amb perles de tapioca", en: "with tapioca pearls" } },
-  { id: "fruta", nombre: "De fruta",
+  { id: "fruta", nombre: "Fruta",
     frase: { es: "con perlas de fruta", gl: "con perlas de froita", ca: "amb perles de fruita", en: "with popping boba" } },
-  { id: "coco", nombre: "Gelatina",
+  { id: "coco", nombre: "Coco",
     frase: { es: "con gelatina de coco", gl: "con xelatina de coco", ca: "amb gelatina de coco", en: "with coconut jelly" } },
-  { id: "nada", nombre: "Sin nada",
+  { id: "nada", nombre: "Sin perlas",
     frase: { es: "sin perlas", gl: "sen perlas", ca: "sense perles", en: "with no toppings" } },
 ];
 
 export const AZUCAR: Opcion[] = [
-  { id: "0", nombre: "Nada", frase: { es: "sin azúcar", gl: "sen azucre", ca: "sense sucre", en: "no sugar" } },
-  { id: "30", nombre: "Poco", frase: { es: "poco azúcar", gl: "pouco azucre", ca: "poc sucre", en: "light sugar" } },
-  { id: "50", nombre: "Mitad", frase: { es: "la mitad de azúcar", gl: "a metade de azucre", ca: "la meitat de sucre", en: "half sugar" } },
-  { id: "100", nombre: "Normal", frase: { es: "el azúcar normal", gl: "o azucre normal", ca: "el sucre normal", en: "regular sugar" } },
+  { id: "0", nombre: "Sin azúcar", frase: { es: "sin azúcar", gl: "sen azucre", ca: "sense sucre", en: "no sugar" } },
+  { id: "30", nombre: "Poco azúcar", frase: { es: "poco azúcar", gl: "pouco azucre", ca: "poc sucre", en: "light sugar" } },
+  { id: "50", nombre: "Medio azúcar", frase: { es: "la mitad de azúcar", gl: "a metade de azucre", ca: "la meitat de sucre", en: "half sugar" } },
+  { id: "100", nombre: "Azúcar normal", frase: { es: "el azúcar normal", gl: "o azucre normal", ca: "el sucre normal", en: "regular sugar" } },
 ];
 
 export const HIELO: Opcion[] = [
-  { id: "0", nombre: "Nada", frase: { es: "sin hielo", gl: "sen xeo", ca: "sense gel", en: "no ice" } },
-  { id: "50", nombre: "Poco", frase: { es: "poco hielo", gl: "pouco xeo", ca: "poc gel", en: "light ice" } },
-  { id: "100", nombre: "Normal", frase: { es: "el hielo normal", gl: "o xeo normal", ca: "el gel normal", en: "regular ice" } },
+  { id: "0", nombre: "Sin hielo", frase: { es: "sin hielo", gl: "sen xeo", ca: "sense gel", en: "no ice" } },
+  { id: "50", nombre: "Poco hielo", frase: { es: "poco hielo", gl: "pouco xeo", ca: "poc gel", en: "light ice" } },
+  { id: "100", nombre: "Hielo normal", frase: { es: "el hielo normal", gl: "o xeo normal", ca: "el gel normal", en: "regular ice" } },
 ];
 
 export const GRUPOS = [

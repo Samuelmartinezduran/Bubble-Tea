@@ -1,7 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Fondo from "../../components/Fondo.astro";
 import Icono from "../../components/Icono.astro";
 import MiniPedido from "../../components/MiniPedido.astro";
+import { TES } from "../../lib/pedido.ts";
 import { CIUDADES, REVISADO, comoLlegar, deCiudad, fechaLarga } from "../../lib/locales.ts";
 
 export function getStaticPaths() {
@@ -12,6 +14,9 @@ const abiertos = deCiudad(ciudad.id, "abierto");
 const dudosos = deCiudad(ciudad.id, "sin_confirmar");
 const cerrados = deCiudad(ciudad.id, "cerrado");
 const cuantos = abiertos.length === 1 ? "1 local" : `${abiertos.length} locales`;
+// Cada ciudad, un té: el orden de la lista reparte los colores.
+const te = TES[(CIUDADES.findIndex((c) => c.id === ciudad.id) + 3) % TES.length].id;
+const largo = ciudad.nombre.length < 6 ? "s" : ciudad.nombre.length > 8 ? "l" : "m";
 const conSitio = abiertos.filter((l) => l.lat !== null && l.lng !== null).length;
 const dominio = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 ---
@@ -20,17 +25,23 @@ const dominio = (url: string) => new URL(url).hostname.replace(/^www\./, "");
   titulo={`Bubble tea en ${ciudad.nombre}: ${cuantos} con fuente · Boba Bounce`}
   descripcion={`Dónde tomar bubble tea en ${ciudad.nombre}: ${cuantos}, con dirección, cómo llegar y de dónde sale cada dato. Revisado el ${fechaLarga(REVISADO)}.`}
   en="locales"
+  sobreFoto
+  te={te}
 >
+  <section class="portadilla" data-te={te} data-largo={largo}>
+    <Fondo te={te} pronto />
+    {["perla-1", "perla-2", "perla-3"].map((p) => <img class="adorno" src={`/f/${p}.webp`} alt="" width="300" height="300" />)}
+    <p class="miga"><a href="/locales/">Todas las ciudades</a></p>
+    <h1>{ciudad.nombre}</h1>
+  </section>
   <MiniPedido />
   <section class="lugar">
-    <p class="miga"><a href="/locales/">Locales</a></p>
     <div class="lugar-alto">
-      <h1>{ciudad.nombre}</h1>
-      {conSitio > 1 && <button type="button" class="pastilla" id="cerca" hidden><Icono n="pin" /><span role="status">Los más cercanos</span></button>}
+      <p class="entrada">
+        {abiertos.length === 1 ? "Un local que sigue abierto" : `${abiertos.length} locales que siguen abiertos`} según la fuente enlazada en cada uno. El horario, míralo antes de ir.
+      </p>
+      {conSitio > 1 && <button type="button" class="enlace grande" id="cerca" hidden><span role="status">Los más cercanos</span></button>}
     </div>
-    <p class="entrada">
-      {abiertos.length === 1 ? "Un local que sigue abierto" : `${abiertos.length} locales que siguen abiertos`} según la fuente enlazada en cada uno. El horario, míralo antes de ir.
-    </p>
     <ul class="locales" id="lista">
       {
         abiertos.map((l) => (
@@ -40,9 +51,9 @@ const dominio = (url: string) => new URL(url).hostname.replace(/^www\./, "");
             {l.aviso && <p class="aviso">{l.aviso}</p>}
             <p class="lejos" hidden></p>
             <p class="enlaces">
-              <a class="boton claro" href={comoLlegar(l)} rel="noopener">Cómo llegar<Icono n="fuera" /></a>
-              {l.web && <a href={l.web} rel="noopener">Web</a>}
-              {l.instagram && <a href={l.instagram} rel="noopener">Instagram</a>}
+              <a class="enlace" href={comoLlegar(l)} rel="noopener">Cómo llegar<Icono n="fuera" /></a>
+              {l.web && <a class="enlace" href={l.web} rel="noopener">Web</a>}
+              {l.instagram && <a class="enlace" href={l.instagram} rel="noopener">Instagram</a>}
             </p>
             <p class="fuente">
               Comprobado en <a href={l.fuente.url} rel="noopener">{dominio(l.fuente.url)}</a>
