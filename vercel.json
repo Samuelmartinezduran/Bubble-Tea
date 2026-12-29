@@ -19,7 +19,7 @@
       "permanent": true
     },
     {
-      "source": "/:ciudad(madrid|barcelona|vigo)/:resto(.+)",
+      "source": "/:ciudad(madrid|barcelona|vigo)/:resto(.*)",
       "destination": "/locales/:ciudad/",
       "permanent": true
     }
