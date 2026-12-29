@@ -53,10 +53,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 [data-te="mango"] .nombre { font-size: min(18.6vw, 31svh); }
 .hielos { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .hielos img { position: absolute; width: clamp(170px, 27vw, 430px); height: auto; transition: translate 0.9s cubic-bezier(0.3, 1.45, 0.5, 1), opacity 0.25s; }
-.hielos img:nth-child(1) { right: -3%; top: 9%; rotate: 12deg; }
-.hielos img:nth-child(2) { right: 13%; top: -13%; rotate: -20deg; transition-delay: 0.08s; }
-.hielos img:nth-child(3) { left: -5%; top: 32%; rotate: 40deg; transition-delay: 0.16s; }
-.hielos[data-cuantos="0"] img, .hielos[data-cuantos="1"] img:nth-child(n + 2) { translate: 0 -110svh; opacity: 0; transition: translate 0.5s ease-in, opacity 0.2s 0.35s; }
+.hielos picture:nth-child(1) img { right: -3%; top: 9%; rotate: 12deg; }
+.hielos picture:nth-child(2) img { right: 13%; top: -13%; rotate: -20deg; transition-delay: 0.08s; }
+.hielos picture:nth-child(3) img { left: -5%; top: 32%; rotate: 40deg; transition-delay: 0.16s; }
+.hielos[data-cuantos="0"] img, .hielos[data-cuantos="1"] picture:nth-child(n + 2) img { translate: 0 -110svh; opacity: 0; transition: translate 0.5s ease-in, opacity 0.2s 0.35s; }
 .sirope { position: absolute; left: 50%; top: 0; z-index: 1; width: 100px; height: 100%; margin-left: -50px; pointer-events: none; opacity: 0; }
 .sirope path { fill: none; stroke: #6b2503; stroke-linecap: round; stroke-dasharray: 1050; stroke-dashoffset: 1050; }
 .sirope[data-medida="30"] path { stroke-width: 5; }
@@ -82,7 +82,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #perlas { position: absolute; left: 0; top: 0; z-index: 3; width: 100%; pointer-events: none; }
 
 .pajita { position: absolute; left: 50%; top: 0; z-index: 6; width: clamp(56px, 5.5vw, 78px); margin-left: calc(clamp(56px, 5.5vw, 78px) / -2); touch-action: none; -webkit-touch-callout: none; }
-.pajita img { display: block; width: 46%; height: 78svh; margin: -64svh auto 0; object-fit: fill; transition: translate 0.35s cubic-bezier(0.3, 0.9, 0.3, 1); pointer-events: none; }
+.pajita img { display: block; width: 46%; height: 78svh; margin: -64svh auto 0; object-fit: cover; object-position: bottom; transition: translate 0.35s cubic-bezier(0.3, 0.9, 0.3, 1); pointer-events: none; }
 .pajita span { display: block; font-size: 15px; font-weight: 800; line-height: 24px; white-space: nowrap; transition: opacity 0.2s; }
 .pajita.dentro img { translate: 0 50svh; }
 .pajita.dentro span { opacity: 0; }
@@ -181,9 +181,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .cabecera { min-height: 60px; }
   .bebida { grid-template-rows: 100px minmax(0, 1fr) auto auto clamp(96px, 17svh, 150px) auto; }
   .hielos img { width: 62vw; }
-  .hielos img:nth-child(1) { right: -17%; top: 4%; }
-  .hielos img:nth-child(2) { right: 32%; top: -9%; width: 48vw; }
-  .hielos img:nth-child(3) { left: -26%; top: 40%; width: 52vw; }
+  .hielos picture:nth-child(1) img { right: -17%; top: 4%; }
+  .hielos picture:nth-child(2) img { right: 32%; top: -9%; width: 48vw; }
+  .hielos picture:nth-child(3) img { left: -26%; top: 40%; width: 52vw; }
   .sabor { align-items: center; }
   .nombre { font-size: min(21.6vw, 17svh); }
   [data-te="mango"] .nombre { font-size: min(19.4vw, 17svh); }

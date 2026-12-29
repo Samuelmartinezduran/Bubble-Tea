@@ -53,14 +53,23 @@ for nombre, lado in (("hielo-1", 520), ("hielo-2", 520), ("hielo-3", 520), ("coc
     x0, y0, x1, y1 = caja_de(luz > 0.08)
     centro, medio = ((x0 + x1) / 2, (y0 + y1) / 2), max(x1 - x0, y1 - y0) / 2
     marco = [round(v) for v in (centro[0] - medio, centro[1] - medio, centro[0] + medio, centro[1] + medio)]
-    guardar(pieza.crop(marco).resize((lado, lado), Image.LANCZOS), nombre, 45, 45)
+    pieza = pieza.crop(marco).resize((lado, lado), Image.LANCZOS)
+    if nombre.startswith("hielo"):
+        pieza.save(SALIDA / f"{nombre}.avif", quality=42, speed=2)
+    guardar(pieza, nombre, 45, 45)
 
 datos = np.asarray(abrir("pajita")).astype(float)
 verde = datos[..., 1] - np.maximum(datos[..., 0], datos[..., 2])
 alfa = 1 - np.clip((verde - 25) / 90, 0, 1)
 datos[..., 1] = np.minimum(datos[..., 1], np.maximum(datos[..., 0], datos[..., 2]))
 pieza = Image.fromarray(np.dstack([datos, alfa * 255]).astype("uint8"), "RGBA").crop(caja_de(alfa > 0.5))
-guardar(pieza.resize((120, round(120 * pieza.height / pieza.width)), Image.LANCZOS), "pajita", 84)
+# La punta queda como es y el tubo se alarga, para que llegue arriba en cualquier pantalla.
+pieza = pieza.resize((90, round(90 * pieza.height / pieza.width)), Image.LANCZOS)
+punta = 300
+larga = Image.new("RGBA", (90, 5400))
+larga.paste(pieza.crop((0, 0, 90, pieza.height - punta)).resize((90, 5400 - punta), Image.LANCZOS), (0, 0))
+larga.paste(pieza.crop((0, pieza.height - punta, 90, pieza.height)), (0, 5400 - punta))
+guardar(larga, "pajita", 84)
 
-for archivo in sorted(SALIDA.glob("*.webp")):
+for archivo in sorted(SALIDA.iterdir()):
     print(archivo.name, Image.open(archivo).size, f"{archivo.stat().st_size // 1024} KB")

@@ -1,6 +1,7 @@
 ---
 import "@fontsource-variable/outfit/wght.css";
 import "../styles/global.css";
+import letra from "@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url";
 
 interface Props {
   titulo: string;
@@ -25,7 +26,9 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="preload" href={letra} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icono-180.png" />
     <meta name="theme-color" content="#290b05" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Boba Bounce" />

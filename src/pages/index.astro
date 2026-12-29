@@ -21,7 +21,7 @@ const te = TES[INICIAL[0]];
     ))}
     <svg class="sirope" id="sirope" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M50 -10C47 200 54 380 50 560S46 860 50 1010" /></svg>
     <div class="hielos" id="hielos" aria-hidden="true">
-      {[1, 2, 3].map((n) => <img src={`/f/hielo-${n}.webp`} alt="" width="520" height="520" draggable="false" />)}
+      {[1, 2, 3].map((n) => <picture><source type="image/avif" srcset={`/f/hielo-${n}.avif`} /><img src={`/f/hielo-${n}.webp`} alt="" width="520" height="520" fetchpriority={n === 1 ? "high" : undefined} draggable="false" /></picture>)}
     </div>
 
     <div class="sabor">
@@ -36,7 +36,7 @@ const te = TES[INICIAL[0]];
       ))}
     </div>
     <canvas id="perlas" aria-hidden="true"></canvas>
-    <button type="button" class="pajita" id="pajita" aria-label="Dar un sorbo"><img src="/f/pajita.webp" alt="" width="120" height="900" draggable="false" /><span id="sorbe">Sorbe</span></button>
+    <button type="button" class="pajita" id="pajita"><img src="/f/pajita.webp" alt="" width="90" height="5400" draggable="false" /><span id="sorbe">Sorbe</span></button>
 
     <div class="pedido" id="pedido">
       <p id="frase" aria-live="polite">{frase(INICIAL)}</p>
