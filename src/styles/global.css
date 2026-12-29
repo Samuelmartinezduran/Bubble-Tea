@@ -204,3 +204,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (prefers-reduced-motion: reduce) {
   *, ::before { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+/* Con sitio a los lados, «Sorbe» va junto a la pajita y no pisa las letras altas. */
+@media (min-width: 701px) {
+  .pajita span { position: absolute; left: 82%; top: 24px; }
+}
