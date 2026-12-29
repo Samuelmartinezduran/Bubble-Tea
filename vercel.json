@@ -4,22 +4,22 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/ciudades",
+      "source": "/ciudades/",
       "destination": "/locales/",
       "permanent": true
     },
     {
-      "source": "/bubble-tea-en-espana",
+      "source": "/bubble-tea-en-espana/",
       "destination": "/como-pedir/",
       "permanent": true
     },
     {
-      "source": "/(contacto|cookies|privacidad)",
+      "source": "/(contacto|cookies|privacidad)/",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/:ciudad(madrid|barcelona|vigo)/:resto*",
+      "source": "/:ciudad(madrid|barcelona|vigo)/:resto(.+)",
       "destination": "/locales/:ciudad/",
       "permanent": true
     }
