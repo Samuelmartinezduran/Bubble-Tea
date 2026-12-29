@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icono from "../../components/Icono.astro";
+import MiniPedido from "../../components/MiniPedido.astro";
+import { CIUDADES, REVISADO, fechaLarga } from "../../lib/locales.ts";
+---
+
+<Base
+  titulo="Locales de bubble tea por ciudad · Boba Bounce"
+  descripcion={`Dónde tomar bubble tea en ${CIUDADES.map((c) => c.nombre).join(", ")}. Solo locales comprobados, con la fuente y la fecha.`}
+  en="locales"
+>
+  <MiniPedido />
+  <section class="donde">
+    <h1>¿En qué ciudad?</h1>
+    <ul class="ciudades">
+      {
+        CIUDADES.map((c) => (
+          <li>
+            <a href={`/locales/${c.id}/`}>
+              <span class="ciudad">{c.nombre}</span>
+              <span class="cuantos">{c.abiertos} {c.abiertos === 1 ? "local" : "locales"}</span>
+              <Icono n="ir" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="aparte">Revisado el {fechaLarga(REVISADO)}. Sin notas ni puestos: no los hemos probado todos.</p>
+  </section>
+</Base>

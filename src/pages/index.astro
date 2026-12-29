@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import Icono from "../components/Icono.astro";
+import Vaso from "../components/Vaso.astro";
+import { GRUPOS, IDIOMAS, INICIAL, NOMBRE_IDIOMA, TES, frase } from "../lib/pedido.ts";
+import { CIUDADES } from "../lib/locales.ts";
+---
+
+<Base
+  titulo="Boba Bounce · Monta tu bubble tea y apréndelo a pedir"
+  descripcion="Monta tu bubble tea, agita el vaso y llévate la frase para pedirlo en castellano, gallego, catalán o inglés. Con locales comprobados en Vigo, Madrid y Barcelona."
+>
+  <div class="barra">
+    <section class="escenario" aria-label="Tu vaso">
+      <Vaso />
+      <div class="mandos">
+        <button type="button" class="pastilla" id="agitar"><Icono n="agitar" /><span>¡Agítame!</span></button>
+        <button type="button" class="pastilla" id="sorbo"><Icono n="sorbo" /><span>Dale un sorbo</span></button>
+      </div>
+    </section>
+
+    <section class="montaje">
+      <div class="titular">
+        <h1>Monta tu bubble tea</h1>
+        <button type="button" class="suelto" id="azar"><Icono n="azar" /><span>Al azar</span></button>
+      </div>
+      <form id="montar">
+        {
+          GRUPOS.map((g, i) => (
+            <fieldset class={`grupo g-${g.id}`}>
+              <legend>{g.titulo}</legend>
+              <div class="opciones">
+                {g.opciones.map((o, j) => (
+                  <label>
+                    <input type="radio" name={g.id} value={j} checked={j === INICIAL[i]} />
+                    <span>
+                      {g.id === "te" && (
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                          <circle cx="10" cy="10" r="8.5" fill={TES[j].liquido} stroke="#131936" stroke-width="2" />
+                        </svg>
+                      )}
+                      {o.nombre}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+      </form>
+
+      <div class="tique">
+        <div class="tique-alto">
+          <h2>Pídelo así</h2>
+          <div class="idiomas" id="idiomas" role="radiogroup" aria-label="Idioma de la frase">
+            {
+              IDIOMAS.map((id) => (
+                <label title={NOMBRE_IDIOMA[id]}>
+                  <input type="radio" name="idioma" id={`idioma-${id}`} value={id} checked={id === "es"} aria-label={NOMBRE_IDIOMA[id]} />
+                  <span aria-hidden="true">{id}</span>
+                </label>
+              ))
+            }
+          </div>
+        </div>
+        <p id="frase" aria-live="polite">{frase(INICIAL)}</p>
+        <div class="acciones">
+          <button type="button" class="boton" id="copiar"><Icono n="copiar" /><span role="status">Copiar</span></button>
+          <button type="button" class="boton claro" id="compartir"><Icono n="enlace" /><span role="status">Compartir</span></button>
+          <a class="boton claro" href="/locales/"><Icono n="pin" />Dónde</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="donde">
+    <h2>¿Dónde lo pides?</h2>
+    <ul class="ciudades">
+      {
+        CIUDADES.map((c) => (
+          <li>
+            <a href={`/locales/${c.id}/`}>
+              <span class="ciudad">{c.nombre}</span>
+              <span class="cuantos">{c.abiertos} {c.abiertos === 1 ? "local" : "locales"}</span>
+              <Icono n="ir" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="aparte">
+      Sin notas ni puestos: no los hemos probado todos. Solo salen los que hemos podido comprobar que siguen abiertos.
+      <a href="/como-pedir/">¿Es tu primer bubble tea?</a>
+    </p>
+  </section>
+</Base>
+<script src="../scripts/portada.ts"></script>

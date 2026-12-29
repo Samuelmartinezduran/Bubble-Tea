@@ -1,0 +1,15 @@
+---
+interface Props { n: string }
+const DIBUJOS: Record<string, string> = {
+  pin: '<path d="M20 10Q20 15 12 22Q4 15 4 10A8 8 0 0 1 20 10Z"/><circle cx="12" cy="10" r="2.8"/>',
+  azar: '<path d="M3 6H6C11 6 13 18 18 18H22M18 14L22 18L18 22M3 18H6Q8 18 10 15M14 9Q16 6 18 6H22M18 2L22 6L18 10"/>',
+  copiar: '<rect x="8" y="8" width="13" height="14" rx="2"/><path d="M4 16H3V3H15V4"/>',
+  enlace: '<path d="M10 14a4 4 0 0 0 6 .4l3.500-3.500a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4L4.500 13.100a4 4 0 0 0 5.700 5.700L12 17"/>',
+  agitar: '<path d="M6 7l7 14 8-3-4-15zM4 8l15-6M2 13l3 6"/>',
+  sorbo: '<path d="M5 9h14l-2 13H7zM12 9l3-7h4"/>',
+  ir: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+  fuera: '<path d="M8 5H19V16M19 5L5 19"/>',
+};
+---
+
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" set:html={DIBUJOS[Astro.props.n]} />

@@ -1,0 +1,65 @@
+---
+// Dibujo del vaso. Lo mueve src/scripts/vaso.ts; sin JavaScript se ve quieto y entero.
+// Las paredes de src/lib/fisica.ts salen de #cristal: si cambia una, cambia la otra.
+const quietas = [
+  [207, 430], [241, 431], [275, 431], [309, 431], [343, 431], [224, 401], [258, 401], [292, 401],
+  [326, 401], [360, 400], [207, 372], [241, 371], [309, 371], [343, 371],
+];
+---
+
+<svg id="vaso" viewBox="0 0 560 540" aria-hidden="true" fill="#131936" stroke="#131936" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="cristal" d="M156 158L183 429Q185 453 280 453T377 429L404 158Z"></path>
+    <clipPath id="dentro"><use href="#cristal"></use></clipPath>
+    <g id="b-tapioca" stroke="none"><circle r="17"></circle><path d="M-10 -4Q-8 -10 -2 -10" fill="none" stroke="#fff" stroke-width="3.5"></path></g>
+    <g id="b-fruta" stroke-width="3"><circle r="13.5" fill="#ff6a2b"></circle><path d="M-7 -2Q-6 -7 -1 -7" fill="none" stroke="#fff" stroke-width="3.5"></path></g>
+    <g id="b-coco" stroke-width="3"><rect x="-12" y="-12" width="24" height="24" rx="5" fill="#f6fbff"></rect><path d="M-6 0V-6H1" fill="none" stroke="#9fc6e4"></path></g>
+    <g id="cubito" fill="#fff" fill-opacity=".5" stroke="#fff" stroke-width="3"><rect x="-24" y="-24" width="48" height="48" rx="10"></rect><path d="M-16 0V-11Q-16 -16 -11 -16H0" fill="none"></path></g>
+    <path id="chispa" fill="#fff" stroke-width="4" d="M0 -29Q3 -3 22 0Q3 4 0 29Q-4 4 -22 0Q-3 -3 0 -29Z"></path>
+  </defs>
+  <ellipse cx="273" cy="500" rx="137" ry="12" stroke="none" opacity=".18"></ellipse>
+  <g id="chispas">
+    <use href="#chispa" transform="translate(88 175) scale(1.22)"></use>
+    <use href="#chispa" transform="translate(478 308)"></use>
+    <use href="#chispa" transform="translate(441 356) scale(.5)"></use>
+  </g>
+  <g id="cuerpo" transform="rotate(-7 280 300)">
+    <use href="#cristal" fill="#fff"></use>
+    <g clip-path="url(#dentro)">
+      <g id="te">
+        <path id="liquido" stroke="none" fill="#eda564" d="M20 200Q63 180 106 198T198 198T290 198T382 198T474 198T540 198V760H20Z"></path>
+        <g id="cubitos">
+          <use href="#cubito" transform="translate(211 229) rotate(-17)"></use>
+          <use href="#cubito" transform="translate(357 238) rotate(-18)"></use>
+          <use href="#cubito" transform="translate(287 207) rotate(23)"></use>
+        </g>
+      </g>
+      <path d="M319 156L276 421" fill="none" stroke-width="27" opacity=".12"></path>
+      <path d="M375 181L344 456H403V181" stroke="none" opacity=".09"></path>
+      <g id="bolas">{quietas.map(([x, y]) => <use href="#b-tapioca" transform={`translate(${x} ${y})`}></use>)}</g>
+      <path d="M178 187l11 114m3 17l2 18" stroke="#fff" opacity=".75" stroke-width="9"></path>
+    </g>
+    <use href="#cristal" fill="none"></use>
+    <path d="M300 155L353 30H389L336 155Z" fill="#ff6379"></path>
+    <path d="M350 46l24 17m-36 11l24 17m-36 11l24 17" stroke="#fff" stroke-width="10"></path>
+    <path d="M300 155L353 30H389L336 155Z" fill="none"></path>
+    <path fill="#fff" d="M143 131Q280 117 417 131V160Q280 183 143 160Z"></path>
+    <path d="M144 131Q280 145 417 131" stroke-width="4" fill="none"></path>
+    <g id="cara">
+      <g stroke="none">
+        <ellipse cx="238" cy="279" rx="12" ry="23"></ellipse><ellipse cx="322" cy="279" rx="12" ry="23"></ellipse>
+        <g fill="#fff" id="mirada"><circle cx="241" cy="270" r="4.5"></circle><circle cx="325" cy="270" r="4.5"></circle></g>
+        <g fill="#e74a60" id="mofletes"><ellipse cx="214" cy="308" rx="15" ry="8"></ellipse><ellipse cx="346" cy="308" rx="15" ry="8"></ellipse></g>
+      </g>
+      <!-- Cuanto más azúcar, más contento. -->
+      <g id="bocas" fill="none">
+        <path data-boca="0" hidden d="M262 318H298"></path>
+        <path data-boca="1" d="M257 311Q280 332 303 311"></path>
+        <g data-boca="2" hidden><path d="M253 307Q280 320 307 307C302 346 258 346 253 307Z" fill="#131936" stroke-width="4"></path><path d="M267 328Q280 317 293 328Q280 342 267 328Z" stroke="none" fill="#ff7885"></path></g>
+        <g data-boca="3" hidden><path d="M245 304Q280 320 315 304C310 362 250 362 245 304Z" fill="#131936" stroke-width="4"></path><path d="M262 335Q280 319 298 335Q280 356 262 335Z" stroke="none" fill="#ff7885"></path></g>
+        <circle data-boca="sorbo" hidden cx="280" cy="320" r="9"></circle>
+      </g>
+    </g>
+    <g id="subiendo"></g>
+  </g>
+</svg>

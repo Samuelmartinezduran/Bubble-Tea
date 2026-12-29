@@ -1,0 +1,13 @@
+---
+// El pedido que traes montado de la portada, a mano mientras buscas dónde.
+import Icono from "./Icono.astro";
+---
+
+<aside class="mini" id="mini" hidden aria-label="Tu pedido">
+  <p><span>Tu pedido</span><strong id="mini-frase"></strong></p>
+  <div>
+    <button type="button" class="boton" id="mini-copiar"><Icono n="copiar" /><span role="status">Copiar</span></button>
+    <a class="boton claro" href="/">Cambiar</a>
+  </div>
+</aside>
+<script src="../scripts/mini.ts"></script>
