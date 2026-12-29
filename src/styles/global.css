@@ -179,3 +179,10 @@ legend { margin-bottom: 7px; padding: 0; font-weight: 750; }
 @media (forced-colors: active) {
   .opciones input:checked + span, .idiomas input:checked + span { outline: 3px solid Highlight; }
 }
+@media (max-width: 359px) {
+  .opciones span { gap: 4px; padding-inline: 2px; font-size: 13.5px; white-space: nowrap; }
+  .cabecera nav { font-size: 13px; }
+  .marca { font-size: 15px; }
+  .acciones .boton { font-size: 14px; }
+  .mandos .pastilla { padding-inline: 9px; font-size: 14.5px; }
+}
