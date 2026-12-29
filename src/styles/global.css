@@ -46,11 +46,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ── La bebida ── */
 .bebida { position: relative; display: grid; grid-template-rows: 68px minmax(0, 1fr) auto auto clamp(84px, 17svh, 170px) auto; min-height: 100svh; overflow: hidden; isolation: isolate; background: #e6a866; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: color 0.3s; color: var(--tinta); }
-.bebida .fondo { z-index: -2; }
+/* Cada foto es más ancha que la pantalla y acaba en ola por los dos lados, que quedan fuera. */
+.bebida .fondo { z-index: -2; inset: 0 -9%; will-change: transform; clip-path: polygon(5.08% 0%, 6.28% 5%, 5.65% 10%, 4.63% 15%, 4.59% 20%, 5.22% 25%, 4.96% 30%, 3.06% 35%, 0.75% 40%, 0.09% 45%, 1.79% 50%, 4.43% 55%, 5.90% 60%, 5.57% 65%, 4.69% 70%, 4.71% 75%, 5.48% 80%, 5.46% 85%, 3.68% 90%, 1.15% 95%, 0.00% 100%, 99.73% 100%, 99.24% 95%, 96.80% 90%, 94.10% 85%, 92.97% 80%, 93.86% 75%, 95.60% 70%, 96.71% 65%, 96.76% 60%, 96.58% 55%, 97.12% 50%, 98.21% 45%, 98.63% 40%, 97.34% 35%, 94.79% 30%, 92.71% 25%, 92.71% 20%, 94.79% 15%, 97.38% 10%, 98.69% 5%, 98.27% 0%); }
 /* Un velo de crema arriba, para que la cabecera se lea sobre las vetas. */
 .bebida .fondo::after, .portadilla .fondo::after { content: ""; position: absolute; inset: 0 0 auto; height: 120px; background: linear-gradient(rgb(255 241 220 / 0.62) 45%, transparent); }
 [data-te="mango"] .nombre { font-size: min(18.6vw, 31svh); }
-#fondo-b { z-index: -1; }
 .hielos { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .hielos img { position: absolute; width: clamp(170px, 27vw, 430px); height: auto; transition: translate 0.9s cubic-bezier(0.3, 1.45, 0.5, 1), opacity 0.25s; }
 .hielos img:nth-child(1) { right: -3%; top: 9%; rotate: 12deg; }
@@ -69,7 +69,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes cae { 0% { stroke-dashoffset: 1050; } 45%, 60% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1050; } }
 
 .sabor { position: relative; z-index: 2; grid-row: 2; display: flex; align-items: center; justify-content: center; }
-.nombre { display: grid; justify-items: center; font-size: min(19.4vw, 31svh); white-space: nowrap; }
+.nombre { display: grid; justify-items: center; font-size: min(19.4vw, 31svh); white-space: nowrap; will-change: transform, opacity; }
 .flecha { position: absolute; top: 50%; z-index: 5; display: grid; place-items: center; width: 60px; height: 60px; margin-top: -30px; }
 .flecha .ico { width: clamp(30px, 3.4vw, 54px); height: auto; stroke-width: 3.4; }
 #antes { left: calc(var(--lado) - 12px); }
@@ -197,10 +197,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .locales li { grid-template-columns: 58px minmax(0, 1fr); column-gap: 14px; }
   .locales li::before { width: 58px; height: 58px; font-size: 22px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .bebida .fondo img { animation: respira 22s ease-in-out infinite alternate; }
-}
-@keyframes respira { from { scale: 1.02; } to { scale: 1.12; translate: 1.5% -1.5%; } }
 @media (prefers-reduced-motion: reduce) {
   *, ::before { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

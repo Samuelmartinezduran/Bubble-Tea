@@ -16,7 +16,9 @@ const te = TES[INICIAL[0]];
   <section class="bebida" id="bebida" data-te={te.id} aria-label="Tu bubble tea">
     <h1 class="oculto">Prepara tu bubble tea</h1>
     <Fondo te={te.id} id="fondo-a" pronto />
-    <picture class="fondo" id="fondo-b" hidden><source media="(orientation: portrait)" /><img alt="" decoding="async" /></picture>
+    {["fondo-b", "fondo-c"].map((id) => (
+      <picture class="fondo" id={id} hidden><source media="(orientation: portrait)" /><img alt="" decoding="async" /></picture>
+    ))}
     <svg class="sirope" id="sirope" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M50 -10C47 200 54 380 50 560S46 860 50 1010" /></svg>
     <div class="hielos" id="hielos" aria-hidden="true">
       {[1, 2, 3].map((n) => <img src={`/f/hielo-${n}.webp`} alt="" width="520" height="520" draggable="false" />)}

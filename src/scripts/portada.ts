@@ -11,7 +11,6 @@ const vertical = matchMedia("(orientation: portrait)");
 let { pedido, idioma } = leerPedido();
 const escena = crearEscena();
 
-const foto = (te: number) => `/f/${TES[te].id}${vertical.matches ? "-v" : ""}.webp`;
 const vuelta = (i: number, n: number) => ((i % n) + n) % n;
 
 function guardar(): void {
@@ -27,91 +26,102 @@ function escribirNombre(): void {
 }
 
 // ── El té: el siguiente entra por un lado siguiendo al dedo ─────────────────
-let [visible, entrante] = [$("fondo-a"), $("fondo-b")];
-let cruce: { lado: 1 | -1; te: number; avance: number } | null = null;
-let ocupado = false;
+// Tres fotos a la vez: la que se ve y sus dos vecinas, ya pintadas fuera de la pantalla. Cambiar de
+// té es solo mover una, que lo hace la gráfica aunque el resto de la página esté ocupado.
+const [centro, izquierda, derecha] = ["fondo-a", "fondo-b", "fondo-c"].map($);
+const capas = { [-1]: izquierda, 0: centro, 1: derecha };
+let cruce: { lado: 1 | -1; avance: number } | null = null;
+let rematar: (() => void) | null = null;
 
 function ponerFoto(capa: HTMLElement, te: number): void {
-  capa.querySelector("source")!.srcset = `/f/${TES[te].id}-v.webp`;
+  const { id } = TES[vuelta(te, TES.length)];
+  if (capa.dataset.foto === id) return;
+  capa.dataset.foto = id;
+  capa.querySelector("source")!.srcset = `/f/${id}-v.webp`;
   const img = capa.querySelector("img")!;
-  if (!img.src.endsWith(`/f/${TES[te].id}.webp`)) img.src = `/f/${TES[te].id}.webp`;
+  img.src = `/f/${id}.webp`;
+  img.decode().catch(() => {});
 }
-const precargadas = new Set<string>();
-function precargar(te: number): void {
-  const url = foto(vuelta(te, TES.length));
-  if (precargadas.has(url)) return;
-  precargadas.add(url);
-  new Image().src = url;
+/** Deja cada foto en su sitio: la elegida en el centro y las vecinas aparcadas a los lados. */
+function aparcar(): void {
+  for (const lado of [-1, 0, 1] as const) {
+    capas[lado].style.transform = lado ? `translateX(${lado * 100}%)` : "";
+    capas[lado].style.zIndex = lado ? "-1" : "-2";
+  }
 }
-
-/** Recorta la capa que entra con un frente de ola. `avance` va de 0 a 1. */
+function ponerVecinas(): void {
+  for (const lado of [-1, 1] as const) {
+    ponerFoto(capas[lado], pedido[0] + lado);
+    capas[lado].hidden = false;
+  }
+}
+const lugar = (lado: number, avance: number) => `translateX(${lado * (1 - avance) * 92.4}%)`;
 function pintarCruce(): void {
   const { lado, avance } = cruce!;
-  const ancho = bebida.clientWidth;
-  const alto = bebida.clientHeight;
-  const ola = Math.sin(Math.PI * avance) * Math.min(90, ancho * 0.12);
-  const frente = lado === 1 ? ancho * (1 - avance) : ancho * avance;
-  const puntos = Array.from({ length: 25 }, (_, i) => {
-    const y = (i / 24) * alto;
-    return `${(frente + Math.sin(i * 0.52 + avance * 7) * ola + Math.sin(i * 0.23 - avance * 4) * ola * 0.7).toFixed(1)}px ${y.toFixed(1)}px`;
-  });
-  const borde = lado === 1 ? ancho + 2 : -2;
-  entrante.style.clipPath = `polygon(${borde}px 0px, ${puntos.join(", ")}, ${borde}px ${alto}px)`;
-  nombre.style.translate = `${-lado * avance * ancho * 0.35}px 0`;
-  nombre.style.opacity = String(Math.max(0, 1 - avance * 2.2));
+  capas[lado].style.transform = lugar(lado, avance);
+  nombre.style.transform = `translateX(${-lado * avance * 35}%)`;
+  nombre.style.opacity = String(Math.max(0, 1 - avance * 1.8));
 }
 function empezarCruce(lado: 1 | -1): void {
-  const te = vuelta(pedido[0] + lado, TES.length);
-  cruce = { lado, te, avance: 0 };
-  ponerFoto(entrante, te);
-  entrante.hidden = false;
+  if (cruce) capas[cruce.lado].style.transform = `translateX(${cruce.lado * 100}%)`;
+  cruce = { lado, avance: 0 };
+  ponerVecinas();
   pintarCruce();
 }
 function acabarCruce(seguir: boolean): void {
-  const c = cruce!;
-  ocupado = true;
-  const desde = c.avance;
-  const hasta = seguir ? 1 : 0;
-  const dura = quieto.matches ? 1 : 180 + Math.abs(hasta - desde) * 420;
-  if (seguir) escena.empujar(-c.lado * 13);
-  let inicio = 0;
-  const cuadro = (t: number) => {
-    inicio ||= t;
-    const p = Math.min(1, (t - inicio) / dura);
-    c.avance = desde + (hasta - desde) * (1 - (1 - p) ** 3);
-    pintarCruce();
-    if (p < 1) return void requestAnimationFrame(cuadro);
-    entrante.style.clipPath = "";
-    if (seguir) {
-      [visible, entrante] = [entrante, visible];
-      pedido[0] = c.te;
-      bebida.dataset.te = TES[c.te].id;
-      escribirNombre();
-      escribirFrase();
-      guardar();
-      $("pista").classList.add("vista");
-    }
-    entrante.hidden = true;
-    nombre.style.translate = "";
-    nombre.style.opacity = "";
-    if (seguir && !quieto.matches) {
-      nombre.animate([{ translate: `${c.lado * 60}px 0`, opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
-    }
+  const { lado, avance } = cruce!;
+  const entra = capas[lado];
+  const dura = quieto.matches ? 1 : 150 + Math.abs((seguir ? 1 : 0) - avance) * 270;
+  const suave = "cubic-bezier(0.22, 0.8, 0.3, 1)";
+  const ola = entra.animate([{ transform: lugar(lado, avance) }, { transform: lugar(lado, seguir ? 1 : 0) }], { duration: dura, easing: suave, fill: "forwards" });
+  const { transform, opacity } = nombre.style;
+  nombre.style.transform = nombre.style.opacity = "";
+  if (seguir) {
+    // El nombre no espera a la ola: entra con ella.
+    pedido[0] = vuelta(pedido[0] + lado, TES.length);
+    bebida.dataset.te = TES[pedido[0]].id;
+    escribirNombre();
+    escribirFrase();
+    $("pista").classList.add("vista");
     escena.medir();
+    escena.empujar(-lado * 13);
+    nombre.animate([{ transform: `translateX(${lado * 45}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: dura * 0.85, easing: suave });
+  } else {
+    nombre.animate([{ transform, opacity }, { transform: "none", opacity: 1 }], { duration: dura, easing: suave });
+  }
+  let hecho = false;
+  rematar = () => {
+    if (hecho) return;
+    hecho = true;
+    rematar = null;
     cruce = null;
-    ocupado = false;
-    precargar(pedido[0] + 1);
-    precargar(pedido[0] - 1);
+    if (seguir) {
+      // La que ha entrado pasa al centro y la que sobra se recicla como nueva vecina.
+      const sale = capas[0];
+      const sobra = capas[-lado as 1 | -1];
+      capas[0] = entra;
+      capas[-lado as 1 | -1] = sale;
+      capas[lado] = sobra;
+    }
+    aparcar();
+    ola.cancel();
+    if (seguir) {
+      guardar();
+      setTimeout(() => !cruce && ponerVecinas(), 60);
+    }
   };
-  requestAnimationFrame(cuadro);
+  ola.onfinish = rematar;
 }
 function cambiarTe(lado: 1 | -1): void {
-  if (ocupado || cruce) return;
+  if (gesto) return;
+  rematar?.();
   empezarCruce(lado);
   acabarCruce(true);
 }
-$("antes").addEventListener("click", () => cambiarTe(-1));
-$("despues").addEventListener("click", () => cambiarTe(1));
+// Si el dedo empezó en la flecha pero deslizó, el té ya ha cambiado: ese clic sobra.
+let deslizado = false;
+$("antes").addEventListener("click", (e) => (deslizado && e.detail) || cambiarTe(-1));
+$("despues").addEventListener("click", (e) => (deslizado && e.detail) || cambiarTe(1));
 addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).matches("input")) return;
   if (scrollY > innerHeight * 0.6) return;
@@ -128,10 +138,13 @@ const punto = (e: { clientX: number; clientY: number }) => {
 const enControl = (e: Event) => (e.target as HTMLElement).closest("button, a, label, .pedido") !== null;
 
 bebida.addEventListener("pointerdown", (e) => {
-  if (enControl(e) || gesto || e.button !== 0) return;
+  // Las flechas están donde el dedo empieza a deslizar, así que también valen para eso.
+  const flecha = (e.target as HTMLElement).closest<HTMLElement>(".flecha");
+  if ((enControl(e) && !flecha) || gesto || e.button !== 0) return;
+  deslizado = false;
   const { x, y } = punto(e);
-  gesto = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, modo: escena.coger(x, y) ? "perla" : "nada" };
-  bebida.setPointerCapture(e.pointerId);
+  gesto = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, modo: !flecha && escena.coger(x, y) ? "perla" : "nada" };
+  (flecha ?? bebida).setPointerCapture(e.pointerId);
 });
 // Con una perla en el dedo, la página no se desplaza.
 bebida.addEventListener("touchstart", (e) => {
@@ -145,12 +158,14 @@ bebida.addEventListener("pointermove", (e) => {
   if (gesto.modo === "perla") return escena.llevar(x, y);
   const dx = e.clientX - gesto.x;
   if (gesto.modo === "nada") {
-    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - gesto.y) || ocupado) return;
+    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - gesto.y) ) return;
     gesto.modo = "deslizar";
+    deslizado = true;
+    rematar?.();
     empezarCruce(dx < 0 ? 1 : -1);
   }
   if (Math.sign(-dx) !== cruce!.lado && Math.abs(dx) > 8) empezarCruce(dx < 0 ? 1 : -1);
-  cruce!.avance = Math.min(1, Math.abs(dx) / (bebida.clientWidth * 0.85));
+  cruce!.avance = Math.min(1, Math.abs(dx) / bebida.clientWidth);
   pintarCruce();
 });
 function soltar(e: PointerEvent): void {
@@ -162,7 +177,7 @@ function soltar(e: PointerEvent): void {
     const rapido = Math.abs(e.clientX - x) / Math.max(1, e.timeStamp - t) > 0.45;
     return acabarCruce(e.type === "pointerup" && (cruce!.avance > 0.28 || rapido));
   }
-  if (e.type === "pointerup" && Math.hypot(e.clientX - x, e.clientY - y) < 8) {
+  if (e.type === "pointerup" && !enControl(e) && Math.hypot(e.clientX - x, e.clientY - y) < 8) {
     const p = punto(e);
     escena.salpicar(p.x, p.y);
   }
@@ -262,7 +277,8 @@ $("compartir").addEventListener("click", async () => {
 
 function ponerTodo(): void {
   bebida.dataset.te = TES[pedido[0]].id;
-  ponerFoto(visible, pedido[0]);
+  rematar?.();
+  ponerFoto(capas[0], pedido[0]);
   escribirNombre();
   medidas.forEach(escribirMedida);
   escribirFrase();
@@ -282,7 +298,9 @@ void document.fonts.load('900 80px "Outfit Variable"').then(() => {
   escena.medir();
   escena.echar(GRUPOS[1].opciones[pedido[1]].id, true);
 });
+// Cuando la portada ya se ve, se piden las demás fotos: así ningún té hace esperar.
 addEventListener("load", () => {
-  precargar(pedido[0] + 1);
-  precargar(pedido[0] - 1);
+  aparcar();
+  ponerVecinas();
+  setTimeout(() => TES.forEach(({ id }) => (new Image().src = `/f/${id}${vertical.matches ? "-v" : ""}.webp`)), 400);
 });
