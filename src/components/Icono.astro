@@ -1,0 +1,10 @@
+---
+interface Props { n: string }
+const DIBUJOS: Record<string, string> = {
+  atras: '<path d="M20 12H5M11 6l-6 6 6 6"/>',
+  ir: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+  fuera: '<path d="M8 5H19V16M19 5L5 19"/>',
+};
+---
+
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" set:html={DIBUJOS[Astro.props.n]} />

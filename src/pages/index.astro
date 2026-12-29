@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import Ciudades from "../components/Ciudades.astro";
+import Fondo from "../components/Fondo.astro";
+import Icono from "../components/Icono.astro";
+import { GRUPOS, IDIOMAS, INICIAL, NOMBRE_IDIOMA, TES, frase } from "../lib/pedido.ts";
+
+const te = TES[INICIAL[0]];
+---
+
+<Base
+  titulo="Boba Bounce · Prepara tu bubble tea y apréndelo a pedir"
+  descripcion="Elige el té, las perlas, el azúcar y el hielo, y llévate la frase para pedirlo en castellano, gallego, catalán o inglés. Con locales comprobados en Vigo, Madrid y Barcelona."
+  sobreFoto
+>
+  <section class="bebida" id="bebida" data-te={te.id} aria-label="Tu bubble tea">
+    <h1 class="oculto">Prepara tu bubble tea</h1>
+    <Fondo te={te.id} id="fondo-a" pronto />
+    {["fondo-b", "fondo-c"].map((id) => (
+      <picture class="fondo" id={id} hidden><source media="(orientation: portrait)" /><img alt="" decoding="async" /></picture>
+    ))}
+    <svg class="sirope" id="sirope" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M50 -10C47 200 54 380 50 560S46 860 50 1010" /></svg>
+    <div class="hielos" id="hielos" aria-hidden="true">
+      {[1, 2, 3].map((n) => <picture><source type="image/avif" srcset={`/f/hielo-${n}.avif`} /><img src={`/f/hielo-${n}.webp`} alt="" width="520" height="520" fetchpriority={n === 1 ? "high" : undefined} draggable="false" /></picture>)}
+    </div>
+
+    <div class="sabor">
+      <button type="button" class="flecha" id="antes" aria-label="Té anterior"><Icono n="atras" /></button>
+      <p class="nombre" id="nombre" aria-live="polite"><span>{te.titulo[0]}</span> <span>{te.titulo[1]}</span></p>
+      <button type="button" class="flecha" id="despues" aria-label="Té siguiente"><Icono n="ir" /></button>
+    </div>
+    <p class="pista" id="pista">Desliza para cambiar de té</p>
+    <div class="medidas">
+      {GRUPOS.slice(1).map((g, i) => (
+        <button type="button" data-grupo={i + 1} aria-label={`${g.titulo}: ${g.opciones[INICIAL[i + 1]].nombre}. Cambiar`}><span>{g.opciones[INICIAL[i + 1]].nombre}</span></button>
+      ))}
+    </div>
+    <canvas id="perlas" aria-hidden="true"></canvas>
+    <button type="button" class="pajita" id="pajita"><img src="/f/pajita.webp" alt="" width="90" height="5400" draggable="false" /><span id="sorbe">Sorbe</span></button>
+
+    <div class="pedido" id="pedido">
+      <p id="frase" aria-live="polite">{frase(INICIAL)}</p>
+      <div class="pedido-acciones">
+        <div class="idiomas" id="idiomas" role="radiogroup" aria-label="Idioma de la frase">
+          {IDIOMAS.map((id) => (
+            <label title={NOMBRE_IDIOMA[id]}>
+              <input type="radio" name="idioma" id={`idioma-${id}`} value={id} checked={id === "es"} aria-label={NOMBRE_IDIOMA[id]} />
+              <span aria-hidden="true">{id}</span>
+            </label>
+          ))}
+        </div>
+        <button type="button" class="enlace" id="copiar"><span role="status">Copiar</span></button>
+        <button type="button" class="enlace" id="compartir"><span role="status">Compartir</span></button>
+        <a class="enlace fuerte" href="/locales/">Ver locales<Icono n="fuera" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="donde">
+    <h2>¿Dónde lo pides?</h2>
+    <Ciudades />
+    <p class="aparte">Los números son locales que siguen abiertos, cada uno con la fuente que lo dice. No hay notas ni rankings, porque no los hemos probado todos.</p>
+  </section>
+
+  <a class="primera" href="/como-pedir/" data-te="matcha">
+    <Fondo te="matcha" />
+    <span class="primera-texto">¿Es tu primera vez?<Icono n="ir" /></span>
+    <span class="primera-nota">Te van a hacer cuatro preguntas. Aquí tienes las respuestas.</span>
+  </a>
+</Base>
+<script src="../scripts/portada.ts"></script>

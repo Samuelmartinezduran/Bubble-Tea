@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import Fondo from "../components/Fondo.astro";
+import Icono from "../components/Icono.astro";
+---
+
+<Base
+  titulo="Cómo pedir un bubble tea · Boba Bounce"
+  descripcion="Qué lleva un bubble tea y qué te van a preguntar en la barra: el té, las perlas, el azúcar y el hielo, explicado para tu primera vez."
+  en="como-pedir"
+>
+  <article>
+    <div class="guia-alto">
+    <h1>Te van a hacer cuatro preguntas</h1>
+    <p class="entrada">
+      El bubble tea nació en Taiwán en los años ochenta: té frío con bolitas de tapioca que se sorben por una pajita ancha.
+      También lo verás como boba o té de burbujas. En la barra se monta a tu gusto, y siempre preguntan lo mismo.
+    </p>
+    </div>
+
+    <ol>
+      <li class="banda" data-te="leche">
+        <Fondo te="leche" pronto />
+        <h2>¿Qué té?</h2>
+        <p>Con leche es el clásico: té negro, dulce y cremoso. Los de fruta llevan té verde o negro y son más ligeros. El taro es un tubérculo lila, dulce y suave, y muchas veces se sirve sin té.</p>
+        <p class="consejo">Para la primera vez: negro con leche y tapioca.</p>
+      </li>
+      <li class="banda" data-te="taro">
+        <Fondo te="taro" />
+        <h2>¿Qué le ponemos?</h2>
+        <dl>
+          <dt>Tapioca</dt><dd>Blanda y elástica. Se mastica y sabe a azúcar moreno.</dd>
+          <dt>Perlas de fruta</dt><dd>Tienen una capa fina que revienta y suelta zumo.</dd>
+          <dt>Gelatina de coco</dt><dd>Daditos firmes y ligeros, buenos con té de fruta.</dd>
+        </dl>
+      </li>
+      <li class="banda" data-te="fresa">
+        <Fondo te="fresa" />
+        <h2>¿Cuánto azúcar?</h2>
+        <p>Algunos sitios lo dicen con palabras y otros en porcentaje: 0, 30, 50 o 100 %. El normal suele ser bastante dulce. Aunque pidas cero, las perlas y la fruta ya llevan azúcar.</p>
+        <p class="consejo">Si dudas, la mitad.</p>
+      </li>
+      <li class="banda" data-te="limon">
+        <Fondo te="limon" />
+        <h2>¿Y hielo?</h2>
+        <p>Con menos hielo sabe más intenso y tarda más en aguarse. Muchos tés con leche también se sirven calientes.</p>
+      </li>
+    </ol>
+
+    <section class="sueltas">
+      <h2>Y cuando te lo den</h2>
+      <dl>
+        <dt>¿Cómo se abre?</dt>
+        <dd>Si la tapa es una lámina sellada, agítalo del revés y del derecho y pínchala con la punta de la pajita, de un golpe seco.</dd>
+        <dt>¿Lleva cafeína?</dt>
+        <dd>El té negro, el verde y el matcha, sí. Si la evitas, pregunta por los que se hacen sin té.</dd>
+        <dt>¿Tiene leche?</dt>
+        <dd>Unos usan leche, otros bebida vegetal y otros crema en polvo, que puede llevar proteína de leche. Si tienes alergia, pregunta siempre.</dd>
+        <dt>¿Y para niños pequeños?</dt>
+        <dd>Mejor sin perlas: son redondas, resbalan y pueden atragantarlos.</dd>
+      </dl>
+      <a class="enlace grande" href="/">Preparar el mío<Icono n="ir" /></a>
+    </section>
+  </article>
+</Base>
